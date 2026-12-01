@@ -3,7 +3,8 @@ source "https://rubygems.org"
 ruby "3.4.9"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "8.1.3"
+gem "rails", "8.1.4.1"
+gem "rack", "~> 3.2", ">= 3.2.8"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
 # Use PostgreSQL in development, test, and production.

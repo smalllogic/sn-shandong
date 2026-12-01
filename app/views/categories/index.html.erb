@@ -95,8 +95,8 @@
 
     <div class="flex flex-col md:flex-row gap-8">
       <!-- 左侧 sidebar 导航 -->
-      <aside class="md:w-64 flex-shrink-0" id="categories_sidebar">
-        <div class="sticky top-20 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+      <aside class="w-full min-w-0 shrink-0 md:w-64" id="categories_sidebar">
+        <div class="sticky top-20 rounded-3xl border border-slate-100 bg-white p-4 shadow-sm lg:p-5">
           <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-6"><%= t('categories.browse_categories') %></h2>
           <nav class="space-y-2">
             <div class="space-y-1">
@@ -123,18 +123,20 @@
                            id="<%= "category_node_#{cat.id}" %>"
                            x-data="{ expanded: <%= is_ancestor || is_active ? 'true' : 'false' %> }">
                         
-                        <div class="flex items-center transition-all rounded-lg hover:bg-primary/5 <%= is_active ? 'bg-primary/10' : '' %>">
+                        <div class="flex min-w-0 items-center rounded-lg transition-colors hover:bg-primary/5 <%= is_active ? 'bg-primary/10' : '' %>">
                           <%= view_context.link_to view_context.channel_path(kind, category_id: cat),
-                              class: "flex-grow flex items-center p-2 #{is_active ? 'text-primary font-black' : 'text-slate-600 hover:text-primary'}",
-                              style: "padding-left: #{depth * 1.25 + 0.5}rem;" do %>
-                            <span class="text-sm <%= is_active ? 'font-black' : 'font-bold' %>"><%= cat.localized_name %></span>
+                              class: "min-w-0 flex-1 rounded-lg p-2 focus-visible:outline-2 focus-visible:outline-primary #{is_active ? 'text-primary' : 'text-slate-600 hover:text-primary'}",
+                              style: "padding-inline-start: #{0.5 + [depth, 4].min * 0.5}rem;" do %>
+                            <span class="block text-sm leading-snug [overflow-wrap:anywhere] <%= is_active ? 'font-black' : 'font-bold' %>"><%= cat.localized_name %></span>
                           <% end %>
 
                           <% if has_children %>
-                            <button @click="expanded = !expanded" 
-                                    class="p-2 text-slate-400 hover:text-primary transition-transform duration-200"
+                            <button type="button" @click="expanded = !expanded"
+                                    aria-label="<%= cat.localized_name %>" aria-controls="category_children_<%= cat.id %>"
+                                    :aria-expanded="expanded"
+                                    class="grid size-8 shrink-0 place-items-center rounded-md text-slate-400 transition-transform duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
                                     :class="{ 'rotate-90': expanded }">
-                              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <svg class="size-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                               </svg>
                             </button>
@@ -142,7 +144,7 @@
                         </div>
                         
                         <% if has_children %>
-                          <div class="ml-2 space-y-1 mt-1" 
+                          <div id="category_children_<%= cat.id %>" class="mt-1 space-y-1"
                                x-show="expanded" 
                                x-cloak
                                x-transition:enter="transition ease-out duration-200"
@@ -167,7 +169,7 @@
       </aside>
 
       <!-- SKU 列表 网格系统 -->
-      <main class="flex-1">
+      <main class="min-w-0 flex-1">
         <%= turbo_frame_tag "skus_list", class: "block", data: { turbo_action: "advance" } do %>
           <% if @catalog_filters && (@catalog_filters.controls.any? || @catalog_filters.invalid.any?) %>
             <%= render "catalog_filters", query: @catalog_filters %>

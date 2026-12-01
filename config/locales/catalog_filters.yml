@@ -25,8 +25,7 @@ zh-CN:
     coverage_hint: 填写设备必须完整覆盖的上下限。
     min: 最低
     max: 最高
-    results:
-      other: "%{count} 件商品"
+    results: "%{count} 件商品"
     invalid: "请检查 %{fields} 的输入。这些条件未应用。"
     no_matches: 没有商品符合当前条件。可以移除单项条件或清空筛选。
 it:

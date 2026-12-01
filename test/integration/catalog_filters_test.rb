@@ -74,6 +74,19 @@ class CatalogFiltersTest < ActionDispatch::IntegrationTest
     assert_select "a", text: "清空条件"
   end
 
+  test "Chinese filter counts render for zero, one, and multiple matches" do
+    product("Small fridge", "100 L", "Glass", "-18 - -10")
+    product("Large fridge", "200 L", "Glass", "-18 - -10")
+
+    { "50" => 0, "100" => 1, "200" => 2 }.each do |max_capacity, count|
+      get categories_path, params: {
+        category_id: @root.slug, locale: "zh-CN", filters: { capacity: { max: max_capacity } }
+      }
+      assert_response :success
+      assert_select "[role=status]", text: "#{count} 件商品"
+    end
+  end
+
   test "an administrator can publish a field and see its data coverage" do
     product("Cabinet", "500 L", "Glass", "-18 - -10")
     sign_in User.create!(email: "filter-admin@example.com", password: "password123", role: "super_admin")

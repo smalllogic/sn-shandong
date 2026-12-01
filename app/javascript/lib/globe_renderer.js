@@ -19,15 +19,14 @@ const fragmentShader = `
 
   void main() {
     vec2 point = (gl_FragCoord.xy - resolution * 0.5) / radius;
-    float distanceFromCenter = length(point);
-    float halo = 1.0 - smoothstep(1.0, 1.19, distanceFromCenter);
+    float distanceSquared = dot(point, point);
 
-    if (distanceFromCenter >= 1.0) {
-      gl_FragColor = vec4(0.10, 0.58, 0.72, halo * halo * 0.30);
+    if (distanceSquared >= 1.0) {
+      gl_FragColor = vec4(0.0);
       return;
     }
 
-    vec3 normal = vec3(point, sqrt(max(0.0, 1.0 - dot(point, point))));
+    vec3 normal = vec3(point, sqrt(1.0 - distanceSquared));
     // Undo the camera's latitude tilt before looking up longitude and latitude.
     float latitude = asin(clamp(normal.y * cos(tilt) + normal.z * sin(tilt), -1.0, 1.0));
     float longitude = atan(normal.x, normal.z * cos(tilt) - normal.y * sin(tilt)) + azimuth;
@@ -56,8 +55,8 @@ export const GLOBE_RADIUS = 0.395
 
 export class GlobeRenderer {
   constructor(canvas, image) {
-    const gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false })
-    if (!gl) throw new Error("WebGL unavailable")
+    const gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: true })
+    if (!gl?.getContextAttributes()?.alpha) throw new Error("Transparent WebGL unavailable")
     this.gl = gl
     this.canvas = canvas
 

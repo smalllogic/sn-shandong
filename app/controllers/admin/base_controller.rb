@@ -23,7 +23,7 @@ class Admin::BaseController < ApplicationController
 
     details = {
       path: request.path,
-      params: filter_sensitive_params(params.to_unsafe_h.except("controller", "action")),
+      params: request.filtered_parameters.except("controller", "action"),
       method: request.method,
       status: response.status
     }
@@ -35,20 +35,6 @@ class Admin::BaseController < ApplicationController
       details: details.to_json,
       ip_address: real_ip
     )
-  end
-
-  def filter_sensitive_params(params)
-    sensitive_keys = %w[password password_confirmation token secret]
-    params.each do |k, v|
-      if v.is_a?(Hash)
-        filter_sensitive_params(v)
-      elsif v.is_a?(Array)
-        v.each { |item| filter_sensitive_params(item) if item.is_a?(Hash) }
-      elsif sensitive_keys.include?(k.to_s)
-        params[k] = "[FILTERED]"
-      end
-    end
-    params
   end
 
   def set_unread_count

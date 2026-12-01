@@ -109,6 +109,17 @@
 
 .home-globe-stage[data-rendering="webgl"] .home-globe-canvas {
   visibility: visible;
+  clip-path: circle(39.5%);
+}
+
+/* The globe spans 79% of the stage; its halo is independent of canvas compositing. */
+.home-globe-stage[data-rendering="webgl"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, transparent 77%, rgba(26, 148, 184, 0.30) 79%, rgba(26, 148, 184, 0) 94%);
 }
 
 .home-globe-label,
@@ -174,9 +185,16 @@
 }
 
 @media (max-width: 639px) {
-  .home-globe-stage {
-    width: calc(100% - 2.75rem);
-    margin-inline: 0 auto;
+  .home-globe-stage,
+  .home-globe-countries {
+    width: calc(100% - 4.5rem);
+    margin-inline: auto;
+  }
+
+  .home-globe-countries > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.25rem);
   }
 
   .home-globe-page .site-floating-contact,

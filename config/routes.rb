@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  post "#{ActiveStorage.routes_prefix}/direct_uploads", to: "admin/direct_uploads#create"
+
   get "skus/show"
   get "categories/index"
   get "categories/show"

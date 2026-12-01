@@ -41,7 +41,8 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
-# Ignore SQLite runtime sidecar files while keeping the tracked local databases.
+# Legacy databases can contain private data and must stay out of Git.
+/db/*.sqlite3
 /db/*.sqlite3-shm
 /db/*.sqlite3-wal
 /db/backups/

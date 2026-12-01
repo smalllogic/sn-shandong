@@ -36,7 +36,7 @@ CI 已配置 PostgreSQL 18 服务。
 
 ### 旧 SQLite 数据迁移
 
-原 `db/development.sqlite3` 保留作历史数据，不再作为运行数据库。
+原 `db/development.sqlite3` 如仍保留，只作为本地历史数据，不再作为运行数据库，也不随仓库分发。需要迁移时，从受控备份取得旧数据库。
 `sqlite3` gem 仅供旧数据迁移工具手动加载，应用启动不加载它。
 2026-11-19 本地切换记录及恢复说明见 [数据库切换记录](docs/database-jsonb-migration.md)。
 全新数据库使用当前 schema 创建；已存在的 PostgreSQL 数据库执行：

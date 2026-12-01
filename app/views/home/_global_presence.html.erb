@@ -51,7 +51,7 @@
         z-index: 10;
     }
 
-    .global-presence-section .map-point span {
+    .global-presence-section .map-point > span {
         display: block;
         width: 12px;
         height: 12px;
@@ -67,7 +67,7 @@
         100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
     }
 
-    .global-presence-section .china span {
+    .global-presence-section .china > span {
         width: 20px;
         height: 20px;
         background: #22c55e;
@@ -188,7 +188,7 @@
       <div class="map-point czech" data-name="czech">
         <span></span>
         <div class="card">
-          <h3><%= t('home.branches.czech') %></h3>
+          <h3><%= t('hero_globe.countries.czech') %></h3>
           <p><%= t('home.global_presence.czech.office') %></p>
           <p><%= t('home.branches.czech_republic') %></p>
         </div>
@@ -254,7 +254,7 @@
         function drawGlobalConnections() {
             const container = document.getElementById("global-map-container");
             const svg = document.getElementById("global-connections-svg");
-            const chinaPoint = document.querySelector(".global-presence-section .china span");
+            const chinaPoint = container?.querySelector(".map-point.china > span");
 
             if (!container || !svg || !chinaPoint) return;
 
@@ -265,7 +265,7 @@
             const sx = chinaRect.left + chinaRect.width / 2 - containerRect.left;
             const sy = chinaRect.top + chinaRect.height / 2 - containerRect.top;
 
-            document.querySelectorAll(".global-presence-section .map-point:not(.china) span").forEach(point => {
+            container.querySelectorAll(".map-point:not(.china) > span").forEach(point => {
                 const pointRect = point.getBoundingClientRect();
                 const ex = pointRect.left + pointRect.width / 2 - containerRect.left;
                 const ey = pointRect.top + pointRect.height / 2 - containerRect.top;

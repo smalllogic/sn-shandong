@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_22_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_25_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -56,14 +56,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_000000) do
 
   create_table "catalog_filter_fields", force: :cascade do |t|
     t.string "code", null: false
-    t.datetime "created_at", null: false
-    t.string "kind", null: false
     t.string "label_en", null: false
-    t.string "label_fr"
-    t.string "label_it"
     t.string "label_zh"
-    t.text "legacy_names"
+    t.string "label_it"
+    t.string "label_fr"
+    t.string "kind", null: false
     t.string "unit"
+    t.text "legacy_names"
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["code"], name: "index_catalog_filter_fields_on_code", unique: true
   end
@@ -108,11 +108,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_000000) do
   end
 
   create_table "category_filters", force: :cascade do |t|
-    t.bigint "catalog_filter_field_id", null: false
     t.bigint "category_id", null: false
-    t.datetime "created_at", null: false
-    t.boolean "enabled", default: true, null: false
+    t.bigint "catalog_filter_field_id", null: false
     t.integer "position", default: 0, null: false
+    t.boolean "enabled", default: true, null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["catalog_filter_field_id"], name: "index_category_filters_on_catalog_filter_field_id"
     t.index ["category_id", "catalog_filter_field_id"], name: "idx_on_category_id_catalog_filter_field_id_1fb4738d74", unique: true
@@ -184,14 +184,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_000000) do
   end
 
   create_table "order_items", force: :cascade do |t|
-    t.jsonb "configuration_snapshot", default: [], null: false
     t.datetime "created_at", null: false
     t.integer "order_id", null: false
     t.integer "quantity"
-    t.string "sku_code_snapshot"
     t.integer "sku_id", null: false
-    t.string "sku_name_snapshot"
     t.datetime "updated_at", null: false
+    t.jsonb "configuration_snapshot", default: [], null: false
+    t.string "sku_name_snapshot"
+    t.string "sku_code_snapshot"
     t.index ["order_id"], name: "index_order_items_on_order_id"
     t.index ["sku_id"], name: "index_order_items_on_sku_id"
   end
@@ -204,9 +204,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_000000) do
     t.string "name"
     t.string "phone"
     t.string "status"
-    t.string "submission_key"
     t.datetime "updated_at", null: false
     t.integer "user_id"
+    t.string "submission_key"
     t.index ["submission_key"], name: "index_orders_on_submission_key", unique: true
     t.index ["user_id"], name: "index_orders_on_user_id"
   end
@@ -243,7 +243,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_000000) do
 
   create_table "site_configs", force: :cascade do |t|
     t.string "address"
-    t.string "catalog_currency", limit: 3, default: "USD", null: false
     t.string "copyright_year"
     t.datetime "created_at", null: false
     t.string "email"
@@ -264,47 +263,44 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_000000) do
     t.string "phone"
     t.text "statistics_code"
     t.datetime "updated_at", null: false
+    t.string "catalog_currency", limit: 3, default: "USD", null: false
   end
 
   create_table "sku_configuration_groups", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.string "currency", limit: 3
-    t.boolean "enabled", default: true, null: false
-    t.string "name_en", null: false
-    t.string "name_fr"
-    t.string "name_it"
-    t.string "name_zh"
-    t.integer "position", default: 0, null: false
     t.bigint "sku_id", null: false
-    t.uuid "transfer_key", default: -> { "gen_random_uuid()" }, null: false
+    t.string "name_en", null: false
+    t.string "name_zh"
+    t.string "name_it"
+    t.string "name_fr"
+    t.string "currency", limit: 3
+    t.integer "position", default: 0, null: false
+    t.boolean "enabled", default: true, null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.uuid "transfer_key", default: -> { "gen_random_uuid()" }, null: false
     t.index ["sku_id"], name: "index_sku_configuration_groups_on_sku_id"
     t.index ["transfer_key"], name: "index_sku_configuration_groups_on_transfer_key", unique: true
   end
 
   create_table "sku_configuration_options", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.boolean "enabled", default: true, null: false
-    t.string "model_code"
-    t.string "name_en", null: false
-    t.string "name_fr"
-    t.string "name_it"
-    t.string "name_zh"
-    t.integer "position", default: 0, null: false
     t.bigint "sku_configuration_group_id", null: false
+    t.string "name_en", null: false
+    t.string "name_zh"
+    t.string "name_it"
+    t.string "name_fr"
+    t.string "model_code"
     t.decimal "surcharge", precision: 12, scale: 2
-    t.uuid "transfer_key", default: -> { "gen_random_uuid()" }, null: false
+    t.integer "position", default: 0, null: false
+    t.boolean "enabled", default: true, null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.uuid "transfer_key", default: -> { "gen_random_uuid()" }, null: false
     t.index ["sku_configuration_group_id"], name: "index_sku_configuration_options_on_sku_configuration_group_id"
     t.index ["transfer_key"], name: "index_sku_configuration_options_on_transfer_key", unique: true
     t.check_constraint "surcharge >= 0::numeric", name: "sku_configuration_options_nonnegative_surcharge"
   end
 
   create_table "skus", force: :cascade do |t|
-    t.text "card_parameters_en"
-    t.text "card_parameters_fr"
-    t.text "card_parameters_it"
-    t.text "card_parameters_zh"
     t.integer "category_id", null: false
     t.datetime "created_at", null: false
     t.text "meta_description"
@@ -333,6 +329,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_22_000000) do
     t.jsonb "specifications", default: {}
     t.string "status", default: "draft"
     t.datetime "updated_at", null: false
+    t.text "card_parameters_en"
+    t.text "card_parameters_zh"
+    t.text "card_parameters_it"
+    t.text "card_parameters_fr"
     t.index ["category_id"], name: "index_skus_on_category_id"
     t.index ["position"], name: "index_skus_on_position"
     t.index ["sku_code"], name: "index_skus_on_sku_code", unique: true
